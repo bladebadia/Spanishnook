@@ -60,7 +60,22 @@ export default defineConfig((ctx) => {
       // polyfillModulePreload: true,
       // distDir
 
-      // extendViteConf (viteConf) {},
+      // Configuración específica para contenedores Docker
+      extendViteConf (viteConf) {
+        viteConf.server = {
+          ...viteConf.server,
+          host: '0.0.0.0',
+          port: 9000,
+          watch: {
+            usePolling: true,
+            interval: 1000,
+          },
+          hmr: {
+            host: 'localhost',
+            port: 9000,
+          },
+        };
+      },
       // viteVuePluginOptions: {},
 
       vitePlugins: [
@@ -97,8 +112,9 @@ export default defineConfig((ctx) => {
 
     // Full list of options: https://v2.quasar.dev/quasar-cli-vite/quasar-config-file#devserver
     devServer: {
-      // https: true,
-      open: true, // opens browser window automatically
+      host: '0.0.0.0', // Permite conexiones desde cualquier IP
+      port: 9000, // Puerto específico
+      open: true,
     },
 
     // https://v2.quasar.dev/quasar-cli-vite/quasar-config-file#framework

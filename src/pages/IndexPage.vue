@@ -21,7 +21,7 @@ const todos = ref<Todo[]>([
   },
   {
     id: 2,
-    content: 'ct2',
+    content: 'ct2 este modificado',
   },
   {
     id: 3,
@@ -29,11 +29,11 @@ const todos = ref<Todo[]>([
   },
   {
     id: 4,
-    content: 'ct4',
+    content: 'ct4 ahora este otro',
   },
   {
     id: 5,
-    content: 'ct5',
+    content: 'ct5 y este que tal',
   },
 ]);
 
